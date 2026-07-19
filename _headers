@@ -1,0 +1,16 @@
+# Security headers for static hosting (Netlify and Cloudflare Pages read this
+# file natively; for Vercel, port these into vercel.json's "headers" array).
+#
+# The per-page <meta http-equiv="Content-Security-Policy"> tags cover what a
+# meta tag CAN enforce (script/style/img/font sources). frame-ancestors,
+# X-Frame-Options and X-Content-Type-Options only work as real HTTP headers,
+# which static HTML alone cannot send — this file supplies those once the
+# site is deployed behind a host that honors it.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
